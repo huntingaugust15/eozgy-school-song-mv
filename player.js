@@ -3,7 +3,6 @@
   const video = document.getElementById('mv');
   const loop = document.getElementById('loop');
   const loopLabel = document.getElementById('loop-label');
-  const start = document.getElementById('start');
   const sound = document.getElementById('sound');
   const fullscreen = document.getElementById('fullscreen');
   const player = document.getElementById('player');
@@ -15,8 +14,6 @@
   const updateSound = () => {
     sound.textContent = video.muted ? '開啟聲音' : '靜音';
     sound.setAttribute('aria-pressed', String(!video.muted));
-    start.hidden = !video.muted && !video.paused;
-    start.firstChild.textContent = video.muted ? '有聲播放 ' : '播放 MV ';
   };
   const reset = () => {
     ++playRequest;
@@ -25,17 +22,16 @@
     try { video.currentTime = 0; } catch { /* Wait until media metadata is available. */ }
     updateSound();
   };
-  const play = async ({ withSound = false } = {}) => {
+  const play = async () => {
     returningToStart = false;
     const request = ++playRequest;
-    if (withSound) video.muted = false;
     try {
       await video.play();
       if (request !== playRequest) return;
-      showStatus(video.muted ? '正在靜音播放。按「有聲播放」開啟校歌聲音。' : (loop.checked ? '正在有聲播放 · 輪播已開啟' : '正在有聲播放 · 單次播放'));
+      showStatus(video.muted ? '正在靜音播放。按下方「開啟聲音」聆聽校歌。' : (loop.checked ? '正在有聲播放 · 輪播已開啟' : '正在有聲播放 · 單次播放'));
     } catch {
       if (request !== playRequest) return;
-      showStatus('請按「有聲播放」開始播放。');
+      showStatus('請按下方「開啟聲音」或「由頭播放」開始播放。');
     }
     updateSound();
   };
@@ -49,7 +45,6 @@
       showStatus('輪播已關閉，影片已回到開頭。按播放可觀看一次。');
     }
   });
-  start.addEventListener('click', () => { void play({ withSound: true }); });
   sound.addEventListener('click', () => {
     video.muted = !video.muted;
     if (!video.muted && video.paused) void play();
@@ -79,7 +74,6 @@
     }
   });
   video.addEventListener('error', () => {
-    start.hidden = false;
     showStatus('影片未能載入，請檢查網絡後重新整理頁面。');
   });
   fullscreen.addEventListener('click', async () => {

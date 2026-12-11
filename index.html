@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101115">
+  <meta name="description" content="鄭觀應公立學校《青苗》校歌 MV，由學生運用生成式 AI 創作。">
+  <title>青苗｜鄭觀應公立學校校歌 MV</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <main id="player" class="player">
+    <header class="heading">
+      <div><p class="school">鄭觀應公立學校</p><h1>青苗 <span>校歌 MV</span></h1></div>
+      <span class="work-name">聲影校園</span>
+    </header>
+    <div class="screen">
+      <video id="mv" controls autoplay muted loop playsinline preload="auto" poster="poster.jpg" aria-label="青苗校歌 MV">
+        <source src="school-song.mp4" type="video/mp4">
+        您的瀏覽器未能播放此影片，請使用較新的瀏覽器。
+      </video>
+      <button id="start" class="start" type="button">有聲播放 <span aria-hidden="true">▶</span></button>
+    </div>
+    <footer class="toolbar">
+      <div class="actions">
+        <button id="sound" type="button">開啟聲音</button>
+        <button id="restart" type="button">由頭播放</button>
+        <button id="fullscreen" type="button">全螢幕</button>
+      </div>
+      <label class="loop-control" for="loop">
+        <span>輪播模式</span>
+        <input id="loop" type="checkbox" role="switch" checked>
+        <span class="switch" aria-hidden="true"></span>
+        <span id="loop-label" class="loop-label">開啟</span>
+      </label>
+    </footer>
+    <p id="status" class="status" role="status" aria-live="polite">正準備播放。按「有聲播放」開啟校歌聲音。</p>
+    <noscript><p class="status">請開啟 JavaScript 以使用輪播開關及其他控制功能。</p></noscript>
+  </main>
+</body>
+</html>
